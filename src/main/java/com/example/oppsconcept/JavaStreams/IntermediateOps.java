@@ -3,6 +3,7 @@ package com.example.oppsconcept.JavaStreams;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class IntermediateOps {
@@ -23,6 +24,10 @@ public class IntermediateOps {
 
         // 2. Map
         Stream<String> upperCase = list.stream().map(String::toUpperCase);
+        upperCase.forEach(System.out::println);
+
+        List<String> lowerCase = list.stream().map(String::toLowerCase).collect(Collectors.toList());
+        System.out.println(lowerCase);
 
         // 3. Sorted
         // It will sort in natural ordering
